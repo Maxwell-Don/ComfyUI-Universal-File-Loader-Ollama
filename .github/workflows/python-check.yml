@@ -1,0 +1,27 @@
+name: Python check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python files
+        run: python -m compileall -q .
+      - name: Validate example workflows
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for path in sorted(Path("examples").glob("*.json")):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              assert data.get("nodes"), f"{path} has no nodes"
+              print(f"{path}: {len(data['nodes'])} nodes")
+          PY

@@ -1,0 +1,121 @@
+{
+  "id": "universal-file-loader-image-example",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [-640, 120],
+      "size": [315, 315],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [1]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "OllamaMultiInputPrompt",
+      "pos": [-180, 120],
+      "size": [460, 720],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "file",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OllamaMultiInputPrompt"
+      },
+      "widgets_values": [
+        "请理解输入图片，描述画面主体、构图、光影、颜色、细节和可能的用途。最后给出一个适合继续生成图像的中文提示词。",
+        "gemma4:31b",
+        "http://127.0.0.1:11434",
+        2048,
+        "default",
+        0.7,
+        40,
+        0.9,
+        0,
+        1.1,
+        -1,
+        0,
+        "off",
+        true
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 1, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Image to local vision model",
+      "bounding": [-680, 70, 1000, 820],
+      "color": "#8a6f2a",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [760, 40]
+    }
+  },
+  "version": 0.4
+}
